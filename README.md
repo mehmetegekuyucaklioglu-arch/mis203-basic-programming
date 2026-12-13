@@ -85,3 +85,44 @@ A robust Python console application developed for managing a campus cafe's order
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  WEEK 08 :
+
+* **AI Tool Used:** Gemini
+* **Prompt Used:** Campus Cafe Order Desk assignment specification (three Python files: `main.py`, `cafe.py`, `storage.py`, plus `data/menu.txt`, order validation, file persistence, history, and sales report).
+* **What did you change?** Kept the implementation strictly aligned with introductory Python structures and verified that invalid menu lines, missing files, invalid quantities, and order cancellations are handled cleanly without crashes.
+* **Tests:**
+  1. **Discount boundary (300 TRY):** Ordered items totaling `300.00 TRY` -> applied `10%` (`30.00 TRY`) discount for a final total of `270.00 TRY`; tested a `299.00 TRY` subtotal -> applied `0.00 TRY` discount.
+  2. **Invalid menu line and missing `menu.txt`:** Added `Z99|Juice|drink|10|5` to `data/menu.txt` -> printed `Skipped line ...` and skipped it; temporarily renamed `data/menu.txt` -> printed `data/menu.txt not found. Create it first.` and exited cleanly.
+  3. **Two consecutive runs & empty order:** Created orders in run 1, exited with `quit`, and ran `python3 main.py` again -> `history` and `report` included prior orders and `menu` showed updated stock; entering `done` with no items printed `Order cancelled (no items).` without saving.
+* **Why three files?** `cafe.py` defines the domain classes (`MenuItem` and `Order`) and business rules like stock deduction and discounts, `storage.py` handles file paths and reading/writing `data/` text files, and `main.py` manages the CLI loop and user prompts. Splitting responsibilities into three focused files makes each part easier to read, test, and maintain than one long script.
+
+
+
+
+
+
+
